@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.bg-gradient {
+  @apply bg-linear-to-br from-purple-500 to-purple-900;
+}
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-br from-purple-400 to-purple-600;
+}
+.border-gradient {
+  @apply border-2 border-purple-600;
+}
+input,
+textarea,
+select {
+  @apply border-2 border-purple-600 rounded-md px-4 py-2 focus:border-3 outline-0;
+}
+button,
+.my-btn {
+  @apply rounded-md py-2 px-4 cursor-pointer transition-transform duration-300 ease-in-out hover:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+}
+.scale-in {
+  @apply transition-transform duration-300 ease-in-out hover:scale-105;
+}
+.my-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4;
+}
+.img {
+  @apply object-fill h-20 w-20 rounded-full border-2 border-purple-600;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-purple-200;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-purple-600;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-purple-700;
+}
+
+table tr:nth-child(even) {
+  @apply bg-[#0000002b] dark:bg-[#ffffff2b];
+}
+table tr:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  background-color: color-mix(in oklab, white 20%, transparent);
+}
